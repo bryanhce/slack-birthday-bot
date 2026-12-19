@@ -37,11 +37,15 @@ class SlackPlatform extends Platform {
   }
 
   parseCommand(event: APIGatewayProxyEvent): BotCommand {
-    const params = new URLSearchParams(event.body!);
+    if (!event.body) {
+      throw new Error('Missing request body');
+    }
+
+    const params = new URLSearchParams(event.body);
     const command: BotCommand = {
       userId: params.get('user_id') || '',
       userName: params.get('user_name') || '',
-      command: params.get('command') || '',
+      command: (params.get('command') || '').trim().toLowerCase(),
       text: params.get('text') || '',
       channelId: params.get('channel_id') || '',
     };

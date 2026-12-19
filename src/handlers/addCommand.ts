@@ -24,24 +24,24 @@ const handleAddCommand = async (
     return platform.createErrorResponse('Invalid birthday date. Follow #MM-DD');
   }
 
-  const existing = await birthdayRepository.findByKey(command.userId, name);
-  if (existing) {
-    return platform.createErrorResponse(
-      `Birthday for ${name} is already registered.`
-    );
-  }
-  logger.info('Name does not exist in database, proceeding with insertion');
-
-  const birthday: Birthday = {
-    name,
-    userId: command.userId,
-    month,
-    day,
-    userName: command.userName,
-    channelId: command.channelId,
-  };
-
   try {
+    const existing = await birthdayRepository.findByKey(command.userId, name);
+    if (existing) {
+      return await platform.createErrorResponse(
+        `Birthday for ${name} is already registered.`
+      );
+    }
+    logger.info('Name does not exist in database, proceeding with insertion');
+
+    const birthday: Birthday = {
+      name,
+      userId: command.userId,
+      month,
+      day,
+      userName: command.userName,
+      channelId: command.channelId,
+    };
+
     await birthdayRepository.upsert(birthday);
     return await platform.createSuccessResponse(
       `🎉 ${name}'s birthday has been added for ${month}-${day}!`

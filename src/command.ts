@@ -12,6 +12,7 @@ import PlatformVerificationError from './platforms/error';
 async function handler(
   event: APIGatewayProxyEvent
 ): Promise<APIGatewayProxyResult> {
+  logger.clearContext();
   try {
     const platform = createPlatform();
     platform.verifyRequest(event);
@@ -22,6 +23,15 @@ async function handler(
       channelId: command.channelId,
       userId: command.userId,
     });
+
+    if (!command.userId || !command.channelId) {
+      logger.warn('Missing required userId or channelId');
+      return {
+        statusCode: 400,
+        body: 'Bad Request: Missing user or channel identifier',
+      };
+    }
+
     platform.setChannelId(command.channelId);
 
     switch (command.command) {

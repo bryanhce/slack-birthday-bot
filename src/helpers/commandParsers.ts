@@ -12,9 +12,20 @@ export function parseAddCommand(
   }
 
   const [namePart, datePart] = parts;
-  const [month, day] = datePart.split(/-/);
+  const name = namePart.trim();
+  const dateParts = datePart.split(/-/);
+  if (!name || dateParts.length !== 2) {
+    logger.warn(`User input incorrect: ${text}`);
+    return null;
+  }
 
-  return { name: namePart.trim(), month: month.trim(), day: day.trim() };
+  const [month, day] = dateParts.map((part) => part.trim());
+  if (!month || !day) {
+    logger.warn(`User input incorrect: ${text}`);
+    return null;
+  }
+
+  return { name, month, day };
 }
 
 export function parseRemoveCommand(text: string): string {

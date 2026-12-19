@@ -35,10 +35,15 @@ class TelegramPlatform extends Platform {
     const userName = message.from?.username || message.from?.first_name || '';
     const text = message.text || '';
 
-    // Extract command from text (e.g., "/add" or "/list-all")
-    const commandMatch = text.match(/^\/(\S+)/);
-    const command = commandMatch ? `/${commandMatch[1]}` : '';
-    const commandText = text.replace(/^\/(\S+)\s*/, '').trim();
+    // Extract command from text (e.g., "/add", "/add@MyBot", or "/listall")
+    const commandMatch = text.trim().match(/^\/(\S+)/);
+    const command = commandMatch
+      ? `/${commandMatch[1].split('@')[0].toLowerCase()}`
+      : '';
+    const commandText = text
+      .trim()
+      .replace(/^\/(\S+)\s*/, '')
+      .trim();
 
     return {
       userId,
