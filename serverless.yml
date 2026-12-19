@@ -83,6 +83,13 @@ custom:
     platform: 'node'
   dynamodb_table: 'birthdays' # declaring a custom variable
 
+package:
+  patterns:
+    - '!tests/**'
+    - '!**/*.test.ts'
+    - '!**/*.spec.ts'
+    - '!jest.config.*'
+
 # commenting out as table no longer needs to be created
 # resources:
 #   Resources:

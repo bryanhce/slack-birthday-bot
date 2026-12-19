@@ -41,6 +41,14 @@ Note: I know there are a couple of unnecessary comments in the code base, they a
 - `npm run deploy` - to deploy code on local to dev env
   - by default the env is dev, if you want to change to prod for example use `npm run deploy --stage prod`
 
+## Tests
+
+Unit tests live under `tests/` and use Jest (`ts-jest`). They are checked by `npm run lint` and excluded from `npm run build` and Lambda deployment packages (`tsconfig.json` and `serverless.yml`).
+
+- `npm test` - run all test suites
+- `npm test -- --watch` - run tests in watch mode
+- `npm test -- tests/handlers/addCommand.test.ts` - run a single test file
+
 ## For infrastructure
 
 - `npx serverless package` - to test locally, compiles and bundles app into `.esbuild/.serverless/` for inspection and also compiles the code to `.esbuild/.build`. Everytime code change, need to rerun this command.
