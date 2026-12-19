@@ -89,7 +89,6 @@ package:
     - '!**/*.test.ts'
     - '!**/*.spec.ts'
     - '!jest.config.*'
-
 # commenting out as table no longer needs to be created
 # resources:
 #   Resources:
