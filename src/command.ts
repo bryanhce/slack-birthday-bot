@@ -13,15 +13,20 @@ async function handler(
   event: APIGatewayProxyEvent
 ): Promise<APIGatewayProxyResult> {
   logger.clearContext();
+  let requestVerified = false;
+  let commandParsed = false;
   try {
     const platform = createPlatform();
     platform.verifyRequest(event);
+    requestVerified = true;
     const command: BotCommand = platform.parseCommand(event);
+    commandParsed = true;
     logger.setContext({
       command: command.command,
       userName: command.userName,
       channelId: command.channelId,
       userId: command.userId,
+      text: command.text,
     });
 
     if (!command.userId || !command.channelId) {
@@ -54,6 +59,10 @@ async function handler(
         statusCode: 403,
         body: 'Reuquest Forbidden',
       };
+    }
+
+    if (requestVerified && !commandParsed && event.body) {
+      logger.setContext({ rawBody: event.body });
     }
 
     logger.error('Error in command', error);

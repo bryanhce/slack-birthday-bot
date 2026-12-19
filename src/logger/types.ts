@@ -10,4 +10,6 @@ export interface LogContext {
   userName?: string;
   command?: string;
   channelId?: string;
+  text?: string;
+  rawBody?: string;
 }
